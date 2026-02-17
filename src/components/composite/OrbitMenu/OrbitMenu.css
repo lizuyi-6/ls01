@@ -1,0 +1,245 @@
+.orbit-menu {
+  --orbit-size: 400px;
+  --central-size: 80px;
+  --item-size: 60px;
+  --orbit-color: rgba(168, 216, 255, 0.2);
+  --glow-color: var(--nebula-purple);
+
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.orbit-menu--open {
+  pointer-events: auto;
+}
+
+/* 中央按钮 */
+.orbit-menu__central {
+  position: relative;
+  z-index: 10;
+  width: var(--central-size);
+  height: var(--central-size);
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--nebula-purple) 0%, var(--nebula-blue) 100%);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow:
+    0 4px 20px rgba(107, 76, 154, 0.5),
+    0 0 40px rgba(168, 216, 255, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  transition: all var(--transition-normal);
+  animation: central-pulse 3s ease-in-out infinite;
+}
+
+@keyframes central-pulse {
+  0%, 100% {
+    box-shadow:
+      0 4px 20px rgba(107, 76, 154, 0.5),
+      0 0 40px rgba(168, 216, 255, 0.3),
+      inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 6px 30px rgba(107, 76, 154, 0.6),
+      0 0 60px rgba(168, 216, 255, 0.4),
+      inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  }
+}
+
+.orbit-menu__central:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 8px 40px rgba(107, 76, 154, 0.7),
+    0 0 80px rgba(168, 216, 255, 0.5);
+}
+
+.orbit-menu__central:active {
+  transform: scale(0.95);
+}
+
+.orbit-menu--open .orbit-menu__central {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);
+}
+
+.orbit-menu__central-icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+}
+
+.orbit-menu__central-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.orbit-menu__central-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 轨道容器 */
+.orbit-menu__orbits {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.orbit-menu--open .orbit-menu__orbits {
+  pointer-events: auto;
+}
+
+/* 轨道环 */
+.orbit-menu__orbit-ring {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-menu__orbit-visual {
+  position: absolute;
+  width: calc(var(--orbit-radius) * var(--orbit-level) * 0.5);
+  height: calc(var(--orbit-radius) * var(--orbit-level) * 0.5);
+  border: 2px dashed var(--orbit-color);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all var(--transition-slow);
+}
+
+.orbit-menu--open .orbit-menu__orbit-visual {
+  opacity: 1;
+  transform: scale(1);
+  animation: orbit-rotate 30s linear infinite;
+}
+
+@keyframes orbit-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 轨道项 */
+.orbit-menu__item {
+  position: absolute;
+  width: var(--item-size);
+  height: var(--item-size);
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--item-color) 0%, rgba(0,0,0,0.3) 100%);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  transform: translate(var(--item-x), var(--item-y)) scale(0);
+  opacity: 0;
+  transition: all var(--transition-normal);
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    0 0 20px var(--item-color);
+}
+
+.orbit-menu--open .orbit-menu__item {
+  transform: translate(var(--item-x), var(--item-y)) scale(1);
+  opacity: 1;
+  transition-delay: calc(var(--orbit-level) * 100ms + var(--item-index, 0) * 50ms);
+}
+
+.orbit-menu__item:hover {
+  transform: translate(var(--item-x), var(--item-y)) scale(1.2);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.4),
+    0 0 40px var(--item-color);
+}
+
+.orbit-menu__item--disabled {
+  opacity: 0.3 !important;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+.orbit-menu__item-planet {
+  width: 24px;
+  height: 24px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-menu__item-planet svg {
+  width: 100%;
+  height: 100%;
+}
+
+.orbit-menu__item-label {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orbit-menu__item-ring {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(1.2);
+  transition: all var(--transition-normal);
+}
+
+.orbit-menu__item:hover .orbit-menu__item-ring {
+  opacity: 1;
+  transform: scale(1.5) rotate(45deg);
+}
+
+/* 背景遮罩 */
+.orbit-menu__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.5);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+  z-index: -1;
+}
+
+.orbit-menu--open .orbit-menu__backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .orbit-menu {
+    --orbit-radius: 120px;
+    --central-size: 60px;
+    --item-size: 50px;
+  }
+
+  .orbit-menu__item-label {
+    display: none;
+  }
+}

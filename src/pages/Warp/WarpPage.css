@@ -1,0 +1,201 @@
+/**
+ * WarpPage 样式
+ */
+
+.warp-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+}
+
+/* 跃迁效果容器 */
+.warp-effect {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.warp-effect.active {
+  opacity: 1;
+}
+
+/* 星星线条 */
+.warp-stars {
+  position: absolute;
+  inset: 0;
+  perspective: 200px;
+}
+
+.warp-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    #ffffff
+  );
+  transform-origin: center top;
+  opacity: 0;
+}
+
+.warp-effect.active .warp-star {
+  animation: starWarp 2s ease-in infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes starWarp {
+  0% {
+    transform: rotate(var(--angle)) translateZ(-500px) translateY(-100vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--angle)) translateZ(500px) translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* 光环效果 */
+.warp-rings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.warp-ring {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 2px solid rgba(168, 216, 255, 0.5);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.warp-effect.active .warp-ring {
+  animation: ringExpand 3s ease-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes ringExpand {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(20);
+    opacity: 0;
+  }
+}
+
+/* 中央内容 */
+.warp-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* 跃迁核心 */
+.warp-core {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 2rem;
+  position: relative;
+}
+
+.warp-core__inner {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgba(168, 216, 255, 1) 0%,
+    rgba(107, 76, 154, 0.8) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  animation: corePulse 1s ease-in-out infinite;
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* 标题 */
+.warp-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 2rem;
+  text-shadow: 0 0 20px rgba(168, 216, 255, 0.8);
+}
+
+/* 进度条 */
+.warp-progress {
+  margin-bottom: 1rem;
+}
+
+.warp-progress__bar {
+  width: 300px;
+  height: 4px;
+  margin: 0 auto 0.5rem;
+  background: rgba(107, 76, 154, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.warp-progress__fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #6b4c9a,
+    #a8d8ff,
+    #ffffff
+  );
+  transition: width 0.1s linear;
+}
+
+.warp-progress__text {
+  font-size: 0.875rem;
+  color: rgba(168, 216, 255, 0.8);
+}
+
+/* 状态 */
+.warp-status {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .warp-title {
+    font-size: 1.25rem;
+  }
+
+  .warp-progress__bar {
+    width: 200px;
+  }
+}

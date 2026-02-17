@@ -1,0 +1,140 @@
+.star-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.star-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.star-button:hover::before {
+  opacity: 1;
+}
+
+/* 变体样式 */
+.star-button--primary {
+  background: linear-gradient(135deg, var(--nebula-purple) 0%, var(--nebula-blue) 100%);
+  color: white;
+  box-shadow:
+    0 4px 15px rgba(107, 76, 154, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.star-button--primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 25px rgba(107, 76, 154, 0.5),
+    0 0 30px rgba(168, 216, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.star-button--primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(107, 76, 154, 0.4);
+}
+
+.star-button--secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.star-button--secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(168, 216, 255, 0.5);
+  box-shadow: 0 0 20px rgba(168, 216, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.star-button--ghost {
+  background: transparent;
+  color: white;
+}
+
+.star-button--ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  text-shadow: 0 0 10px rgba(168, 216, 255, 0.8);
+}
+
+/* 尺寸变体 */
+.star-button--small {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+  min-height: 36px;
+}
+
+.star-button--medium {
+  padding: var(--space-md) var(--space-lg);
+  font-size: 1rem;
+  min-height: 44px;
+}
+
+.star-button--large {
+  padding: var(--space-lg) var(--space-xl);
+  font-size: 1.125rem;
+  min-height: 56px;
+}
+
+/* 状态 */
+.star-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.star-button__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: opacity var(--transition-normal);
+}
+
+.star-button__content--loading {
+  opacity: 0.7;
+}
+
+.star-button__spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.star-button__spinner svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 粒子画布 */
+.star-button__particle-canvas {
+  pointer-events: none;
+  border-radius: inherit;
+}

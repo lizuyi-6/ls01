@@ -1,0 +1,83 @@
+.cosmic-layout {
+  position: relative;
+  min-height: 100vh;
+  background: var(--cosmic-bg-deep);
+  overflow-x: hidden;
+}
+
+/* 星云背景层 */
+.cosmic-layout__nebula {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cosmic-layout__nebula-layer {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  animation: nebula-drift 20s ease-in-out infinite;
+}
+
+.cosmic-layout__nebula-layer--1 {
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, var(--nebula-purple) 0%, transparent 70%);
+  top: -20%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.cosmic-layout__nebula-layer--2 {
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--nebula-blue) 0%, transparent 70%);
+  bottom: -10%;
+  right: -10%;
+  animation-delay: -7s;
+}
+
+.cosmic-layout__nebula-layer--3 {
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, var(--nebula-pink) 0%, transparent 70%);
+  top: 40%;
+  left: 30%;
+  animation-delay: -14s;
+}
+
+@keyframes nebula-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(2%, 3%) scale(1.05);
+  }
+  50% {
+    transform: translate(-1%, 2%) scale(0.98);
+  }
+  75% {
+    transform: translate(3%, -2%) scale(1.02);
+  }
+}
+
+/* 视差层 */
+.cosmic-layout__parallax-layer {
+  position: relative;
+  will-change: transform;
+}
+
+/* 主内容区 */
+.cosmic-layout__content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* 星空背景 */
+.star-field-background {
+  opacity: 0.8;
+}

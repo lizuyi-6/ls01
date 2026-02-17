@@ -1,0 +1,9 @@
+.cosmic-star-field {
+  position: relative;
+  overflow: hidden;
+  background: var(--cosmic-bg-deep);
+}
+
+.star-field-canvas {
+  display: block;
+}

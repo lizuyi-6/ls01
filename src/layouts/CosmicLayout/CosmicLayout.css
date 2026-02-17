@@ -1,0 +1,440 @@
+/**
+ * CosmicLayout 样式
+ * 虫洞守护者创建 - 重构应用架构
+ */
+
+/* ============================================
+   基础布局
+   ============================================ */
+
+.cosmic-layout {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  background: var(--cosmic-bg-deep, #0a0a0f);
+  overflow-x: hidden;
+}
+
+/* 主题变体 */
+.cosmic-layout--nebula {
+  --glow-color: rgba(107, 76, 154, 0.3);
+  --accent-glow: rgba(168, 216, 255, 0.2);
+}
+
+.cosmic-layout--blackhole {
+  --glow-color: rgba(255, 100, 100, 0.2);
+  --accent-glow: rgba(20, 20, 20, 0.5);
+}
+
+.cosmic-layout--supernova {
+  --glow-color: rgba(255, 149, 0, 0.4);
+  --accent-glow: rgba(255, 235, 59, 0.3);
+}
+
+/* ============================================
+   星云覆盖层
+   ============================================ */
+
+.cosmic-nebula-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(107, 76, 154, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(45, 90, 158, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(158, 77, 136, 0.1) 0%, transparent 60%);
+  z-index: 1;
+}
+
+/* ============================================
+   侧边导航
+   ============================================ */
+
+.cosmic-nav {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(107, 76, 154, 0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.cosmic-nav.expanded {
+  width: 260px;
+}
+
+/* 导航头部 */
+.cosmic-nav__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  border-bottom: 1px solid rgba(107, 76, 154, 0.2);
+}
+
+.cosmic-nav__logo {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, rgba(107, 76, 154, 0.3), rgba(45, 90, 158, 0.3));
+  border-radius: 12px;
+  border: 1px solid rgba(168, 216, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.cosmic-nav__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(90deg, #a8d8ff, #e879f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+
+/* 导航项列表 */
+.cosmic-nav__items {
+  flex: 1;
+  list-style: none;
+  padding: 12px 8px;
+  margin: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cosmic-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-nav__item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(107, 76, 154, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cosmic-nav__item:hover::before {
+  opacity: 1;
+}
+
+.cosmic-nav__item:hover {
+  background: rgba(107, 76, 154, 0.15);
+  transform: translateX(4px);
+}
+
+.cosmic-nav__item.active {
+  background: linear-gradient(90deg, rgba(107, 76, 154, 0.3), rgba(45, 90, 158, 0.2));
+  border: 1px solid rgba(168, 216, 255, 0.3);
+}
+
+.cosmic-nav__item.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(180deg, #a8d8ff, #e879f9);
+  border-radius: 0 2px 2px 0;
+}
+
+/* 保留页面标识 */
+.cosmic-nav__item.preserved {
+  border-left: 2px solid rgba(252, 211, 77, 0.5);
+}
+
+.cosmic-nav__icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.cosmic-nav__content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cosmic-nav__label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cosmic-nav__desc {
+  font-size: 0.75rem;
+  color: rgba(168, 216, 255, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.cosmic-nav__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 0.625rem;
+  padding: 2px 6px;
+  background: rgba(252, 211, 77, 0.2);
+  color: #fcd34d;
+  border-radius: 4px;
+  border: 1px solid rgba(252, 211, 77, 0.3);
+}
+
+/* 导航底部 */
+.cosmic-nav__footer {
+  padding: 16px;
+  border-top: 1px solid rgba(107, 76, 154, 0.2);
+}
+
+/* 主题切换器 */
+.theme-switcher {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid rgba(107, 76, 154, 0.2);
+}
+
+.theme-switcher__label {
+  font-size: 0.75rem;
+  color: rgba(168, 216, 255, 0.7);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.theme-switcher__options {
+  display: flex;
+  gap: 8px;
+}
+
+.theme-switcher__btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  background: rgba(107, 76, 154, 0.1);
+  border: 1px solid rgba(107, 76, 154, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.theme-switcher__btn:hover {
+  background: rgba(107, 76, 154, 0.2);
+  border-color: rgba(168, 216, 255, 0.3);
+}
+
+.theme-switcher__btn.active {
+  background: rgba(107, 76, 154, 0.3);
+  border-color: rgba(168, 216, 255, 0.5);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(168, 216, 255, 0.2);
+}
+
+/* ============================================
+   主内容区域
+   ============================================ */
+
+.cosmic-main {
+  flex: 1;
+  margin-left: 72px;
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  transition: margin-left 0.3s ease;
+}
+
+/* 当导航展开时调整主内容区域 */
+.cosmic-nav.expanded ~ .cosmic-main {
+  margin-left: 260px;
+}
+
+/* 跃迁动画状态 */
+.cosmic-main.warping {
+  animation: mainWarp 0.5s ease-in-out;
+}
+
+@keyframes mainWarp {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(0.98);
+    filter: brightness(1.2);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* ============================================
+   跃迁过渡效果
+   ============================================ */
+
+.warp-transition {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.warp-transition.active {
+  opacity: 1;
+}
+
+.warp-transition__effect {
+  position: absolute;
+  inset: -50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.warp-lines {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.warp-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(168, 216, 255, 0.8) 50%,
+    transparent 100%
+  );
+  transform-origin: center;
+  animation: warpLine 0.5s ease-out forwards;
+}
+
+@keyframes warpLine {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    height: 200vmax;
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   响应式设计
+   ============================================ */
+
+@media (max-width: 768px) {
+  .cosmic-nav {
+    width: 100%;
+    height: auto;
+    bottom: auto;
+    flex-direction: row;
+    padding: 8px;
+    border-right: none;
+    border-bottom: 1px solid rgba(107, 76, 154, 0.2);
+  }
+
+  .cosmic-nav.expanded {
+    width: 100%;
+  }
+
+  .cosmic-nav__header,
+  .cosmic-nav__footer {
+    display: none;
+  }
+
+  .cosmic-nav__items {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .cosmic-nav__item {
+    flex-direction: column;
+    padding: 8px 12px;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+  .cosmic-main {
+    margin-left: 0;
+    margin-top: 60px;
+  }
+
+  .cosmic-nav.expanded ~ .cosmic-main {
+    margin-left: 0;
+  }
+}
+
+/* ============================================
+   动画性能优化
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-nav,
+  .cosmic-main,
+  .warp-transition,
+  .warp-line {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* GPU 加速 */
+.cosmic-nav,
+.cosmic-main,
+.warp-transition__effect {
+  will-change: transform;
+  transform: translateZ(0);
+}

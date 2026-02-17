@@ -1,0 +1,181 @@
+.nebula-input {
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.1);
+  --input-text: #ffffff;
+  --input-placeholder: rgba(255, 255, 255, 0.4);
+  --glow-color: #6b4c9a;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  position: relative;
+}
+
+/* 标签 */
+.nebula-input__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.nebula-input__required {
+  color: #ff6b6b;
+}
+
+/* 输入框包装器 */
+.nebula-input__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+  overflow: hidden;
+}
+
+/* 发光状态 */
+.nebula-input--glow .nebula-input__wrapper {
+  border-color: var(--glow-color);
+  box-shadow: 0 0 0 1px var(--glow-color), 0 0 20px var(--glow-color);
+  animation: nebula-pulse 2s ease-in-out infinite;
+}
+
+@keyframes nebula-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px var(--glow-color),
+      0 0 20px var(--glow-color),
+      0 0 40px var(--glow-color);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px var(--glow-color),
+      0 0 30px var(--glow-color),
+      0 0 60px var(--glow-color);
+  }
+}
+
+/* 星云光晕层 */
+.nebula-input__glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--radius-md) + 2px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.nebula-input--glow .nebula-input__glow {
+  opacity: 1;
+}
+
+.nebula-input__glow--inner {
+  background: linear-gradient(
+    135deg,
+    var(--glow-color) 0%,
+    transparent 50%,
+    var(--glow-color) 100%
+  );
+  opacity: 0.3;
+  filter: blur(8px);
+}
+
+.nebula-input__glow--outer {
+  border: 1px solid var(--glow-color);
+  filter: blur(4px);
+}
+
+/* 前缀/后缀 */
+.nebula-input__prefix,
+.nebula-input__suffix {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-sm);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.875rem;
+}
+
+/* 输入框 */
+.nebula-input__field {
+  flex: 1;
+  padding: var(--space-md);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--input-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  min-width: 0;
+}
+
+.nebula-input__field::placeholder {
+  color: var(--input-placeholder);
+}
+
+/* 脉冲星光标 */
+.nebula-input__cursor-glow {
+  position: absolute;
+  left: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 1.2em;
+  background: var(--glow-color);
+  border-radius: 1px;
+  animation: cursor-pulse 1s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cursor-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    box-shadow: 0 0 5px var(--glow-color);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 15px var(--glow-color), 0 0 30px var(--glow-color);
+  }
+}
+
+/* 帮助文本 */
+.nebula-input__helper {
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.nebula-input__helper--error {
+  color: #ff6b6b;
+}
+
+/* 尺寸变体 */
+.nebula-input--small .nebula-input__field {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+}
+
+.nebula-input--large .nebula-input__field {
+  padding: var(--space-lg);
+  font-size: 1.125rem;
+}
+
+/* 错误状态 */
+.nebula-input--error .nebula-input__wrapper {
+  border-color: #ff6b6b;
+}
+
+.nebula-input--error .nebula-input__wrapper:focus-within {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 1px #ff6b6b, 0 0 20px rgba(255, 107, 107, 0.3);
+}
+
+/* 禁用状态 */
+.nebula-input--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

@@ -1,0 +1,347 @@
+/**
+ * ExplorePage 样式
+ */
+
+.explore-page {
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+/* 头部 */
+.explore-page__header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.explore-page__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+}
+
+.explore-page__title-icon {
+  font-size: 2.5rem;
+}
+
+.explore-page__subtitle {
+  font-size: 1rem;
+  color: rgba(168, 216, 255, 0.7);
+  margin: 0;
+}
+
+/* 过滤器 */
+.explore-page__filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(107, 76, 154, 0.1);
+  border: 1px solid rgba(107, 76, 154, 0.3);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(107, 76, 154, 0.2);
+  border-color: rgba(168, 216, 255, 0.4);
+  color: #ffffff;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #6b4c9a, #2d5a9e);
+  border-color: rgba(168, 216, 255, 0.5);
+  color: #ffffff;
+}
+
+.filter-btn__icon {
+  font-size: 1.125rem;
+}
+
+/* 星云网格 */
+.nebula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* 星云卡片 */
+.nebula-card {
+  position: relative;
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  background: rgba(10, 10, 15, 0.6);
+  border: 1px solid rgba(107, 76, 154, 0.2);
+}
+
+.nebula-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--nebula-color);
+}
+
+.nebula-card__visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.nebula-card__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    var(--nebula-color) 0%,
+    transparent 70%
+  );
+  opacity: 0.3;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.nebula-card__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(
+    circle,
+    var(--nebula-color) 0%,
+    transparent 60%
+  );
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.nebula-card__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    transparent 50%
+  );
+}
+
+.nebula-card__name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 0.25rem;
+}
+
+.nebula-card__distance {
+  font-size: 0.75rem;
+  color: var(--nebula-color);
+  margin: 0 0 0.5rem;
+}
+
+.nebula-card__desc {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 详情弹窗 */
+.nebula-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nebula-modal__content {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  background: rgba(10, 10, 15, 0.95);
+  border: 1px solid var(--nebula-color);
+  border-radius: 20px;
+  box-shadow: 0 0 40px var(--nebula-color);
+  animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.nebula-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(107, 76, 154, 0.2);
+  border: 1px solid rgba(107, 76, 154, 0.3);
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nebula-modal__close:hover {
+  background: rgba(107, 76, 154, 0.4);
+  transform: rotate(90deg);
+}
+
+.nebula-modal__visual {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1.5rem;
+}
+
+.nebula-modal__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    var(--nebula-color) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.nebula-modal__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(
+    circle,
+    var(--nebula-color) 0%,
+    transparent 60%
+  );
+  border-radius: 50%;
+}
+
+.nebula-modal__name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin: 0 0 1.5rem;
+}
+
+.nebula-modal__info {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.nebula-modal__info-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: rgba(107, 76, 154, 0.1);
+  border-radius: 8px;
+}
+
+.nebula-modal__label {
+  font-size: 0.75rem;
+  color: rgba(168, 216, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nebula-modal__value {
+  font-size: 0.9375rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.nebula-modal__description {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  text-align: center;
+  margin: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .explore-page__title {
+    font-size: 1.5rem;
+  }
+
+  .nebula-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nebula-modal__content {
+    padding: 1.5rem;
+  }
+
+  .nebula-modal__info {
+    flex-direction: column;
+  }
+}

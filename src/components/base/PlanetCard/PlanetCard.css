@@ -1,0 +1,143 @@
+.planet-card {
+  --planet-size: 120px;
+  --ring-size: 180px;
+  --tilt-amount: 15deg;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all var(--transition-normal) ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.planet-card:hover {
+  transform: translateY(-8px) rotateX(calc(var(--tilt-amount) * -0.5));
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 60px rgba(78, 205, 196, 0.2);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.planet-card:active {
+  transform: translateY(-4px) scale(0.98);
+}
+
+/* 尺寸变体 */
+.planet-card--small {
+  --planet-size: 80px;
+  --ring-size: 120px;
+  padding: var(--space-md);
+}
+
+.planet-card--medium {
+  --planet-size: 120px;
+  --ring-size: 180px;
+}
+
+.planet-card--large {
+  --planet-size: 160px;
+  --ring-size: 240px;
+  padding: var(--space-xl);
+}
+
+/* 轨道容器 */
+.planet-card__orbit {
+  position: relative;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+/* 行星环 */
+.planet-card__ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 3px solid;
+  border-radius: 50%;
+  transform: rotateX(75deg);
+  animation: ring-rotate 20s linear infinite;
+  box-shadow: 0 0 20px currentColor;
+}
+
+@keyframes ring-rotate {
+  from {
+    transform: rotateX(75deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(75deg) rotateZ(360deg);
+  }
+}
+
+/* 行星本体 */
+.planet-card__planet {
+  position: relative;
+  width: var(--planet-size);
+  height: var(--planet-size);
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform var(--transition-slow) ease;
+}
+
+.planet-card:hover .planet-card__planet {
+  transform: scale(1.05);
+}
+
+.planet-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.planet-card__surface {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+}
+
+/* 内容区域 */
+.planet-card__content {
+  text-align: center;
+  color: white;
+}
+
+.planet-card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-sm);
+  background: linear-gradient(135deg, #fff 0%, #a8d8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.planet-card__description {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.planet-card__custom {
+  margin-top: var(--space-md);
+}

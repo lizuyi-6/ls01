@@ -1,0 +1,288 @@
+/**
+ * OrbitPage 样式
+ */
+
+.orbit-page {
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+/* 头部 */
+.orbit-page__header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.orbit-page__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+}
+
+.orbit-page__title-icon {
+  font-size: 2.5rem;
+}
+
+.orbit-page__subtitle {
+  font-size: 1rem;
+  color: rgba(168, 216, 255, 0.7);
+  margin: 0;
+}
+
+/* 太阳系容器 */
+.orbit-page__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.solar-system {
+  position: relative;
+  width: 500px;
+  height: 500px;
+}
+
+/* 太阳 */
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+}
+
+.sun__glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 200, 100, 0.4) 0%,
+    transparent 70%
+  );
+  animation: sunGlow 3s ease-in-out infinite;
+}
+
+@keyframes sunGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.sun__core {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffd700,
+    #ff8c00,
+        #ff4500
+  );
+  border-radius: 50%;
+  box-shadow:
+    0 0 30px rgba(255, 200, 100, 0.8),
+    0 0 60px rgba(255, 140, 0, 0.4);
+}
+
+/* 轨道 */
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(107, 76, 154, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 行星 */
+.planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.1s linear;
+}
+
+.planet:hover .planet__body {
+  transform: scale(1.2);
+  box-shadow:
+    0 0 20px var(--planet-color),
+    0 0 40px rgba(255, 255, 255, 0.2);
+}
+
+.planet__body {
+  width: var(--planet-size);
+  height: var(--planet-size);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.8),
+    var(--planet-color) 50%,
+    rgba(0, 0, 0, 0.5)
+  );
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.planet__name {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+}
+
+/* 行星信息面板 */
+.planet-info {
+  position: fixed;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+  width: 300px;
+  padding: 1.5rem;
+  background: rgba(10, 10, 15, 0.95);
+  border: 1px solid rgba(107, 76, 154, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 0 40px rgba(107, 76, 154, 0.3);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50%) translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-50%) translateX(0);
+    opacity: 1;
+  }
+}
+
+.planet-info__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(107, 76, 154, 0.2);
+  border: 1px solid rgba(107, 76, 154, 0.3);
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.planet-info__close:hover {
+  background: rgba(107, 76, 154, 0.4);
+}
+
+.planet-info__visual {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.planet-info__body {
+  width: var(--planet-size);
+  height: var(--planet-size);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.8),
+    var(--planet-color) 50%,
+    rgba(0, 0, 0, 0.5)
+  );
+  border-radius: 50%;
+}
+
+.planet-info__name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+
+.planet-info__desc {
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  line-height: 1.5;
+  margin: 0 0 1.5rem;
+}
+
+.planet-info__stats {
+  display: flex;
+  gap: 1rem;
+}
+
+.planet-info__stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: rgba(107, 76, 154, 0.1);
+  border-radius: 8px;
+}
+
+.planet-info__stat-label {
+  font-size: 0.6875rem;
+  color: rgba(168, 216, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.planet-info__stat-value {
+  font-size: 0.875rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .solar-system {
+    width: 300px;
+    height: 300px;
+  }
+
+  .planet-info {
+    top: auto;
+    right: 1rem;
+    left: 1rem;
+    bottom: 1rem;
+    transform: none;
+    width: auto;
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateY(100px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}

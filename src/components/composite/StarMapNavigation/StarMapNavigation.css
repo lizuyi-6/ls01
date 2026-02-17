@@ -1,0 +1,98 @@
+.star-map-navigation {
+  position: relative;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(107, 76, 154, 0.1) 0%,
+    transparent 70%
+  );
+  border-radius: var(--radius-lg);
+}
+
+.star-map-navigation__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 连线样式 */
+.star-map-navigation__connections {
+  pointer-events: none;
+}
+
+.star-map-navigation__connection {
+  transition: opacity var(--transition-normal);
+}
+
+.star-map-navigation__connection--active .star-map-navigation__path {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px var(--star-blue));
+}
+
+.star-map-navigation__path {
+  transition: all var(--transition-normal);
+}
+
+/* 节点样式 */
+.star-map-navigation__nodes {
+  cursor: pointer;
+}
+
+.star-map-navigation__node {
+  transition: transform var(--transition-normal);
+}
+
+.star-map-navigation__node:hover {
+  transform: translate(var(--node-x, 0), var(--node-y, 0)) scale(1.1);
+}
+
+.star-map-navigation__node--active .star-map-navigation__body {
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.star-map-navigation__node--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.star-map-navigation__glow {
+  transition: opacity var(--transition-normal);
+}
+
+.star-map-navigation__body {
+  transition: all var(--transition-normal);
+}
+
+.star-map-navigation__icon {
+  pointer-events: none;
+}
+
+.star-map-navigation__label {
+  transition: opacity var(--transition-normal);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 动画 */
+@keyframes path-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .star-map-navigation__label {
+    font-size: 10px;
+  }
+}

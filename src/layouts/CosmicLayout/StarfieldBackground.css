@@ -1,0 +1,30 @@
+/**
+ * StarfieldBackground 样式
+ */
+
+.starfield-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 跃迁模式动画 */
+.starfield-background.warp-mode {
+  animation: warpPulse 0.5s ease-in-out;
+}
+
+@keyframes warpPulse {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.3);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}

@@ -1,0 +1,65 @@
+:root {
+  /* 宇宙基础色调 */
+  --cosmic-bg-deep: #0a0a0f;
+  --cosmic-bg-mid: #0f1419;
+  --cosmic-bg-light: #1a1f2e;
+
+  /* 星光颜色 */
+  --star-white: #ffffff;
+  --star-blue: #a8d8ff;
+  --star-gold: #ffe9a8;
+  --star-pink: #ffd1e8;
+
+  /* 星云色调 */
+  --nebula-purple: #6b4c9a;
+  --nebula-blue: #2d5a9e;
+  --nebula-pink: #9e4d88;
+
+  /* 行星主题色 */
+  --planet-1: #ff6b6b;
+  --planet-2: #4ecdc4;
+  --planet-3: #ffe66d;
+  --planet-4: #a855f7;
+
+  /* 动画时间 */
+  --transition-fast: 150ms;
+  --transition-normal: 300ms;
+  --transition-slow: 500ms;
+  --transition-cosmic: 1000ms;
+
+  /* 间距 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 基础宇宙背景 */
+.cosmic-bg {
+  background: var(--cosmic-bg-deep);
+  background-image:
+    radial-gradient(ellipse at 20% 80%, rgba(107, 76, 154, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(45, 90, 158, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(158, 77, 136, 0.1) 0%, transparent 60%);
+  min-height: 100vh;
+}

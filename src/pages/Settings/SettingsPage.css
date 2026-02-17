@@ -1,0 +1,245 @@
+/**
+ * SettingsPage 样式
+ */
+
+.settings-page {
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+/* 头部 */
+.settings-page__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.settings-page__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+}
+
+.settings-page__title-icon {
+  font-size: 2.5rem;
+}
+
+.settings-page__subtitle {
+  font-size: 1rem;
+  color: rgba(168, 216, 255, 0.7);
+  margin: 0;
+}
+
+/* 内容区域 */
+.settings-page__content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 设置区块 */
+.settings-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: rgba(10, 10, 15, 0.6);
+  border: 1px solid rgba(107, 76, 154, 0.2);
+  border-radius: 16px;
+}
+
+.settings-section__title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 1.5rem;
+}
+
+.settings-section__title span:first-child {
+  font-size: 1.5rem;
+}
+
+/* 主题卡片 */
+.theme-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.theme-card {
+  position: relative;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(107, 76, 154, 0.2);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-card:hover {
+  border-color: rgba(168, 216, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.theme-card.active {
+  border-color: #6b4c9a;
+  background: rgba(107, 76, 154, 0.15);
+}
+
+.theme-card__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.theme-card__icon {
+  font-size: 2rem;
+}
+
+.theme-card__preview {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.theme-card__preview--nebula {
+  background: linear-gradient(135deg, #6b4c9a, #2d5a9e);
+}
+
+.theme-card__preview--blackhole {
+  background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+  border: 1px solid rgba(255, 100, 100, 0.5);
+}
+
+.theme-card__preview--supernova {
+  background: linear-gradient(135deg, #ff9500, #ff5e3a);
+}
+
+.theme-card__content {
+  text-align: center;
+}
+
+.theme-card__label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 0.25rem;
+}
+
+.theme-card__desc {
+  font-size: 0.8125rem;
+  color: rgba(168, 216, 255, 0.6);
+  margin: 0;
+}
+
+.theme-card__check {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  color: #52c41a;
+}
+
+/* 设置控件 */
+.settings-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.settings-control {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+.settings-control__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.settings-control__value {
+  font-family: monospace;
+  padding: 0.25rem 0.5rem;
+  background: rgba(107, 76, 154, 0.2);
+  border-radius: 4px;
+  color: #a8d8ff;
+}
+
+.settings-control__range {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(107, 76, 154, 0.3);
+  border-radius: 3px;
+  outline: none;
+}
+
+.settings-control__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, #6b4c9a, #2d5a9e);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.settings-control__range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.settings-control__range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, #6b4c9a, #2d5a9e);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* 重置按钮 */
+.settings-reset-btn {
+  width: 100%;
+  padding: 0.875rem;
+  background: rgba(255, 77, 77, 0.1);
+  border: 1px solid rgba(255, 77, 77, 0.3);
+  border-radius: 8px;
+  color: #ff6464;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settings-reset-btn:hover {
+  background: rgba(255, 77, 77, 0.2);
+  border-color: rgba(255, 77, 77, 0.5);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .settings-page {
+    padding: 1rem;
+  }
+
+  .settings-page__title {
+    font-size: 1.5rem;
+  }
+
+  .theme-cards {
+    grid-template-columns: 1fr;
+  }
+}
